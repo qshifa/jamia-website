@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Direct CRUD Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .success { background: #4CAF50; color: white; }
+        .error { background: #f44336; color: white; }
+        .info { background: #2196F3; color: white; }
+        pre { background: #f4f4f4; padding: 10px; overflow: auto; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Direct CRUD Test - No React, No Next.js</h1>
+    <p>This tests the APIs directly without any frontend framework.</p>
+
+    <div>
+        <h2>Step 1: Set Token</h2>
+        <input type="text" id="token" placeholder="Paste admin token here" style="width: 500px; padding: 8px;">
+        <button onclick="saveToken()" class="info">Save Token</button>
+        <button onclick="generateToken()" class="success">Generate New Token</button>
+        <div id="tokenStatus"></div>
+    </div>
+
+    <div>
+        <h2>Step 2: Test APIs</h2>
+        <button onclick="testGetNews()" class="info">Test GET /api/news</button>
+        <button onclick="testCreateNews()" class="success">Test POST /api/news</button>
+        <button onclick="testUpdateNews()" class="info">Test PATCH /api/news/[id]</button>
+        <button onclick="testDeleteNews()" class="error">Test DELETE /api/news/[id]</button>
+    </div>
+
+    <div>
+        <h2>Step 3: Results</h2>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        let testPostId = null;
+
+        function saveToken() {
+            const token = document.getElementById('token').value;
+            if (token) {
+                localStorage.setItem('adminToken', token);
+                showResult('Token saved!', 'success');
+            } else {
+                showResult('Please enter a token', 'error');
+            }
+        }
+
+        function generateToken() {
+            // Use the test token
+            const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBqYW1pYWRpbmlhLmNvbSIsInJvbGUiOiJzdXBlcl9hZG1pbiIsImlhdCI6MTc2MTM5MjY3NywiZXhwIjoxNzYxOTk3NDc3fQ.XktnsqyF49XnUmSi0KVowKZQmgqRpDYksp2Nw7kl6b8';
+            document.getElementById('token').value = token;
+            localStorage.setItem('adminToken', token);
+            showResult('Test token generated and saved!', 'success');
+        }
+
+        function showResult(message, type) {
+            const div = document.createElement('div');
+            div.className = 'result ' + type;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${message}`;
+            document.getElementById('results').insertBefore(div, document.getElementById('results').firstChild);
+        }
+
+        function getToken() {
+            const token = localStorage.getItem('adminToken');
+            if (!token) {
+                showResult('❌ No token found! Please set token first.', 'error');
+                return null;
+            }
+            return token;
+        }
+
+        async function testGetNews() {
+            const token = getToken();
+            if (!token) return;
+
+            showResult('🔄 Testing GET /api/news?status=all ...', 'info');
+
+            try {
+                const response = await fetch('/api/news?status=all', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(`✅ GET Success! Found ${data.news ? data.news.length : 0} posts`, 'success');
+                    console.log('GET Response:', data);
+                } else {
+                    showResult(`❌ GET Failed: ${response.status} - ${data.error || 'Unknown error'}`, 'error');
+                    console.error('GET Error:', data);
+                }
+            } catch (error) {
+                showResult(`❌ GET Network Error: ${error.message}`, 'error');
+                console.error('GET Exception:', error);
+            }
+        }
+
+        async function testCreateNews() {
+            const token = getToken();
+            if (!token) return;
+
+            showResult('🔄 Testing POST /api/news ...', 'info');
+
+            const testData = {
+                title: 'Direct Test Post ' + Date.now(),
+                excerpt: 'This is a test post created directly via HTML',
+                content: 'Full content of the test post. This confirms that POST API is working.',
+                category: 'Test',
+                status: 'draft'
+            };
+
+            console.log('Sending POST data:', testData);
+
+            try {
+                const response = await fetch('/api/news', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    testPostId = data.postId;
+                    showResult(`✅ POST Success! Created post ID: ${data.postId}`, 'success');
+                    console.log('POST Response:', data);
+                } else {
+                    showResult(`❌ POST Failed: ${response.status} - ${data.error || 'Unknown error'}`, 'error');
+                    console.error('POST Error:', data);
+                }
+            } catch (error) {
+                showResult(`❌ POST Network Error: ${error.message}`, 'error');
+                console.error('POST Exception:', error);
+            }
+        }
+
+        async function testUpdateNews() {
+            const token = getToken();
+            if (!token) return;
+
+            if (!testPostId) {
+                showResult('❌ No post to update. Create a post first!', 'error');
+                return;
+            }
+
+            showResult(`🔄 Testing PATCH /api/news/${testPostId} ...`, 'info');
+
+            const updateData = {
+                title: 'Updated Test Post ' + Date.now(),
+                status: 'published'
+            };
+
+            console.log('Sending PATCH data:', updateData);
+
+            try {
+                const response = await fetch(`/api/news/${testPostId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updateData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ PATCH Success! Updated post ID: ${testPostId}`, 'success');
+                    console.log('PATCH Response:', data);
+                } else {
+                    showResult(`❌ PATCH Failed: ${response.status} - ${data.error || 'Unknown error'}`, 'error');
+                    console.error('PATCH Error:', data);
+                }
+            } catch (error) {
+                showResult(`❌ PATCH Network Error: ${error.message}`, 'error');
+                console.error('PATCH Exception:', error);
+            }
+        }
+
+        async function testDeleteNews() {
+            const token = getToken();
+            if (!token) return;
+
+            if (!testPostId) {
+                showResult('❌ No post to delete. Create a post first!', 'error');
+                return;
+            }
+
+            if (!confirm(`Delete post ${testPostId}?`)) return;
+
+            showResult(`🔄 Testing DELETE /api/news/${testPostId} ...`, 'info');
+
+            try {
+                const response = await fetch(`/api/news/${testPostId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ DELETE Success! Deleted post ID: ${testPostId}`, 'success');
+                    console.log('DELETE Response:', data);
+                    testPostId = null;
+                } else {
+                    showResult(`❌ DELETE Failed: ${response.status} - ${data.error || 'Unknown error'}`, 'error');
+                    console.error('DELETE Error:', data);
+                }
+            } catch (error) {
+                showResult(`❌ DELETE Network Error: ${error.message}`, 'error');
+                console.error('DELETE Exception:', error);
+            }
+        }
+
+        // Auto-check token on load
+        window.onload = function() {
+            const token = localStorage.getItem('adminToken');
+            if (token) {
+                document.getElementById('token').value = token;
+                showResult('Token found in localStorage', 'success');
+            } else {
+                showResult('No token found. Please generate or paste one.', 'info');
+            }
+        };
+    </script>
+</body>
+</html>

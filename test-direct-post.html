@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Direct POST Test</title>
+</head>
+<body>
+    <h1>Direct POST Test</h1>
+    <button onclick="testPost()">Test Create News Post</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testPost() {
+            const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBqYW1pYWRpbmlhLmNvbSIsInJvbGUiOiJzdXBlcl9hZG1pbiIsImlhdCI6MTc2MTM5MjY3NywiZXhwIjoxNzYxOTk3NDc3fQ.XktnsqyF49XnUmSi0KVowKZQmgqRpDYksp2Nw7kl6b8';
+            
+            const data = {
+                title: 'Direct Test ' + Date.now(),
+                excerpt: 'Test excerpt',
+                content: 'Test content',
+                category: 'Test',
+                status: 'draft',
+                slug: 'direct-test-' + Date.now()
+            };
+
+            console.log('Sending:', data);
+
+            try {
+                const response = await fetch('/api/news', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                console.log('Status:', response.status);
+                const result = await response.json();
+                console.log('Response:', result);
+                
+                document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+                
+                if (result.success) {
+                    alert('✅ SUCCESS! Post ID: ' + result.postId);
+                } else {
+                    alert('❌ FAILED: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+                alert('❌ Network Error: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

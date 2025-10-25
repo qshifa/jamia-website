@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   MODERN ISLAMIC UI THEME
+   ============================================ */
+
+/* Islamic Color Palette */
+:root {
+  --islamic-gold: #D4AF37;
+  --islamic-gold-light: #F4E5B8;
+  --islamic-gold-dark: #B8941F;
+  --islamic-green: #006B3F;
+  --islamic-green-light: #00A86B;
+  --islamic-green-dark: #004D2C;
+  --islamic-teal: #008B8B;
+  --islamic-teal-light: #20B2AA;
+  --islamic-blue: #0C4A6E;
+  --islamic-navy: #1E3A5F;
+  --islamic-cream: #FFF8DC;
+  --islamic-ivory: #FFFFF0;
+  --islamic-sand: #F4E4C1;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 142 76% 40%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 167 80% 42%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 45 100% 51%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 76% 36%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 76% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* ============================================
+   ISLAMIC GEOMETRIC PATTERNS
+   ============================================ */
+
+  /* Star Pattern */
+  .islamic-pattern {
+    background-color: rgba(0, 107, 63, 0.03);
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(0, 139, 139, 0.1) 0%, transparent 50%),
+      repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(212, 175, 55, 0.03) 15px, rgba(212, 175, 55, 0.03) 30px),
+      repeating-linear-gradient(-45deg, transparent, transparent 15px, rgba(0, 139, 139, 0.03) 15px, rgba(0, 139, 139, 0.03) 30px);
+  }
+
+  /* Arabesque Pattern */
+  .islamic-arabesque {
+    background-color: rgba(255, 248, 220, 0.5);
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.15) 1px, transparent 1px),
+      radial-gradient(circle at 0% 50%, rgba(0, 107, 63, 0.1) 2px, transparent 2px),
+      radial-gradient(circle at 100% 50%, rgba(0, 139, 139, 0.1) 2px, transparent 2px);
+    background-size: 40px 40px, 80px 80px, 80px 80px;
+    background-position: 0 0, 0 0, 40px 40px;
+  }
+
+  /* Moroccan Pattern */
+  .islamic-moroccan {
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(212, 175, 55, 0.05) 20px, rgba(212, 175, 55, 0.05) 40px),
+      repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(0, 107, 63, 0.05) 20px, rgba(0, 107, 63, 0.05) 40px),
+      linear-gradient(to bottom, rgba(255, 248, 220, 0.3), rgba(244, 228, 193, 0.3));
+  }
+
+  /* Geometric Tiles */
+  .islamic-tiles {
+    background-image:
+      linear-gradient(30deg, rgba(212, 175, 55, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.08) 87.5%, rgba(212, 175, 55, 0.08)),
+      linear-gradient(150deg, rgba(212, 175, 55, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.08) 87.5%, rgba(212, 175, 55, 0.08)),
+      linear-gradient(30deg, rgba(212, 175, 55, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.08) 87.5%, rgba(212, 175, 55, 0.08)),
+      linear-gradient(150deg, rgba(212, 175, 55, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.08) 87.5%, rgba(212, 175, 55, 0.08));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+  }
+
+  /* Star & Crescent Pattern */
+  .islamic-stars {
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.2) 2px, transparent 2px),
+      radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.2) 2px, transparent 2px),
+      radial-gradient(circle at 50% 50%, rgba(0, 139, 139, 0.1) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 50px 50px;
+    background-position: 0 0, 25px 25px, 0 0;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-green-600 via-emerald-500 to-teal-600 bg-clip-text text-transparent;
+  }
+
+  /* Gradient Backgrounds */
+  .gradient-bg-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .gradient-bg-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  }
+
+  .gradient-bg-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+
+  .gradient-bg-islamic {
+    background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);
+  }
+
+  .gradient-bg-gold {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  }
+
+  /* Glass Effect */
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+    box-shadow: 
+      0 8px 32px 0 rgba(212, 175, 55, 0.15),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Islamic Card */
+  .islamic-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 220, 0.95) 100%);
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 
+      0 10px 40px rgba(0, 107, 63, 0.1),
+      0 2px 8px rgba(212, 175, 55, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .islamic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+      var(--islamic-gold) 0%, 
+      var(--islamic-green) 50%, 
+      var(--islamic-teal) 100%);
+  }
+
+  /* Shimmer Effect */
+  .shimmer {
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  /* Golden Shimmer */
+  .golden-shimmer {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(212, 175, 55, 0.1) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+  
+  .islamic-glow {
+    box-shadow: 
+      0 0 20px rgba(212, 175, 55, 0.3),
+      0 0 40px rgba(0, 107, 63, 0.2),
+      inset 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+  
+  .islamic-border {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, var(--islamic-gold), var(--islamic-green), var(--islamic-teal)) border-box;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+    }
+  }
+}
